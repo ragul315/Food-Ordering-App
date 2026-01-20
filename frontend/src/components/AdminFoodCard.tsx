@@ -60,6 +60,7 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
         price: food.price,
         category: food.category,
         availability: food.availability,
+        img_url:food.img_url
       });
       onRefresh();
     } catch (e) {
@@ -101,6 +102,13 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
         </>
       ) : (
         <>
+          <input
+            type="text"
+            value={editedFood.img_url}
+            onChange={(e) =>
+              setEditedFood({ ...editedFood, img_url: e.target.value })
+            }
+          />
           <input
             type="text"
             value={editedFood.name}
