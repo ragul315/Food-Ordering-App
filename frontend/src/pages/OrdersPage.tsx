@@ -15,6 +15,8 @@ interface Order {
   id: number;
   status: string;
   total_price: number;
+  created_at:Date;
+  user_name:string;
   items: OrderItem[];
 }
 
@@ -26,12 +28,12 @@ export default function OrdersPage() {
   if (!role){
    navigate( "/login");
   }
+  async function fetchOrders() {
+    const data = await getOrders();
+    setOrders(data);
+    setLoading(false);
+  }
   useEffect(() => {
-    async function fetchOrders() {
-      const data = await getOrders();
-      setOrders(data);
-      setLoading(false);
-    }
     fetchOrders();
   }, []);
 
@@ -47,7 +49,10 @@ export default function OrdersPage() {
           id={order.id}
           status={order.status}
           total_price={order.total_price}
+          created_at={order.created_at}
+          user_name={order.user_name}
           items={order.items}
+          onReload={fetchOrders}
         />
       ))}
     </div>

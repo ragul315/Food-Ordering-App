@@ -1,3 +1,4 @@
+from datetime import datetime
 import enum
 from typing import List, Optional
 
@@ -60,14 +61,15 @@ class PlaceOrderRequest(BaseModel):
     items:List[OrderItems]
 
    
-
 class OrderDetail(BaseModel):
 
     id:Optional[int]=None
     user_id:Optional[int]=None
+    user_name:Optional[str]=None
     items:List[OrderItems]
     status:Optional[OrderStatus]=OrderStatus.PLACED
     total_price:Optional[float]=0.0
+    created_at:Optional[datetime ]=None
     @model_validator(mode="after") 
     def compute_total(cls, values): 
         values.total_price = sum(item.total_price for item in values.items) 

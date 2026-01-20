@@ -49,3 +49,7 @@
   object-fit: cover;
   border-radius: 5px;
 }
+.dup-btn {
+  background: #007bff; 
+  color: white;
+}
