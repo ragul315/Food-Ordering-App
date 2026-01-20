@@ -1,4 +1,4 @@
-import { useEffect, useState, } from "react";
+import { useEffect, } from "react";
 import { placeOrder } from "../api/client";
 import CartItem from "../components/CartItem";
 import "./CartPage.css";

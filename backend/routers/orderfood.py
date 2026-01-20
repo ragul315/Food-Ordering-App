@@ -103,6 +103,7 @@ async def get_order_details(db: db_dependency,
                 id=order.id,
                 user_id=order.user_id,
                 status=order.status,
+                created_at=order.created_at,
                 items=items
             )
         )
