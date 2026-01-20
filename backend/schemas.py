@@ -64,6 +64,7 @@ class OrderDetail(BaseModel):
 
     id:Optional[int]=None
     user_id:Optional[int]=None
+    user_name:Optional[str]=None
     items:List[OrderItems]
     status:Optional[OrderStatus]=OrderStatus.PLACED
     total_price:Optional[float]=0.0

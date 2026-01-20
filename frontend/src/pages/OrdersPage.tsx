@@ -15,7 +15,8 @@ interface Order {
   id: number;
   status: string;
   total_price: number;
-  created_at:Date
+  created_at:Date;
+  user_name:string;
   items: OrderItem[];
 }
 
@@ -49,6 +50,7 @@ export default function OrdersPage() {
           status={order.status}
           total_price={order.total_price}
           created_at={order.created_at}
+          user_name={order.user_name}
           items={order.items}
           onReload={fetchOrders}
         />

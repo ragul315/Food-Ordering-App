@@ -13,6 +13,7 @@ interface OrderCardProps {
   status: string;
   total_price: number;
   created_at: Date;
+  user_name:string;
   items: OrderItem[];
   onReload: () => void;
 }
@@ -23,6 +24,7 @@ export default function OrderCard({
   total_price,
   created_at,
   items,
+  user_name,
   onReload,
 }: OrderCardProps) {
   const role = localStorage.getItem("role");
@@ -44,6 +46,7 @@ export default function OrderCard({
           Ordered at: {new Date(created_at).toLocaleString()}
         </p>
       </div>
+      {role == "ADMIN" &&(<h3>Customer: {user_name}</h3>)}
       <p>Status: {status}</p>
       <p>Total: ₹{total_price}</p>
       <details className="food-items">
