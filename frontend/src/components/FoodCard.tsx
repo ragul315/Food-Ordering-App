@@ -5,13 +5,13 @@ interface FoodCardProps{
     name:string;
     price:number;
     category:string;
-    availability:string;
+    is_available:string;
     img_url:string;
     onAddToCart:()=>void;
 }
 
-function FoodCard( {name,price,category,availability,img_url,onAddToCart}:FoodCardProps){
-    const isUnavailable = availability === "UNAVAILABLE";
+function FoodCard( {name,price,category,is_available,img_url,onAddToCart}:FoodCardProps){
+    const isUnavailable = is_available === "UNAVAILABLE";
     return(
         
         <div className={`food-card ${isUnavailable ? "disabled" : ""}`}>

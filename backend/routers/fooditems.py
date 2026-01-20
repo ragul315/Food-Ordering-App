@@ -24,8 +24,6 @@ async def get_food_items(db:db_dependency,
                          availablity_filter:Optional[Availability]=None,
                          min_price: Optional[float]=None,
                          max_price:Optional[float]=None):
-    # if not user :
-    #     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED)
     query =db.query(FoodItems).filter(FoodItems.deleted==False)
     if category_filter != None :
         query=query.filter(FoodItems.category==category_filter)
@@ -79,10 +77,11 @@ async def delete_food_item(db:db_dependency,
     food_item=db.query(FoodItems).filter(FoodItems.deleted==False).filter(FoodItems.id==food_id).first()
     if not food_item:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Food Not Found")
-    food_item.deleted=True
+    food_item.deleted = True
     food_item.updated_at=datetime.now(ZoneInfo("Asia/Kolkata"))
     db.commit()
     db.refresh(food_item)
+    return {"message":"Food item has been deleted"}
 
 @router.patch("/")
 async def update_availablity_food_item(db:db_dependency,

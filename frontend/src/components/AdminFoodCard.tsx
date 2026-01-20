@@ -12,7 +12,7 @@ interface FoodItem {
   name: string;
   price: number;
   category: string;
-  availability: string;
+  is_available: string;
   img_url:string;
 }
 
@@ -31,7 +31,7 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
       await updateFoodAvailabl(food.id, newStatus);
       onRefresh();
     } catch (e) {
-      setError("Failed to update availability");
+      setError("Failed to update is_available");
     }
   }
 
@@ -59,7 +59,7 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
         name: food.name,
         price: food.price,
         category: food.category,
-        availability: food.availability,
+        is_available: food.is_available,
         img_url:food.img_url
       });
       onRefresh();
@@ -79,9 +79,9 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
           <label>
             Availability:
             <select
-              value={food.availability}
+              value={food.is_available}
               onChange={(e) => handleAvailabilityChange(e.target.value)}
-              defaultValue={food.availability}
+              defaultValue={food.is_available}
             >
               <option value="AVAILABLE">Available</option>
               <option value="UNAVAILABLE">Unavailable</option>

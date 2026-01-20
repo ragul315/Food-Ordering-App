@@ -21,7 +21,7 @@ function Home() {
   const [error, setError] = useState("");
   const [filter, setFilter] = useState({
     category: "",
-    availability: "",
+    is_available: "",
     min_price: 0,
     max_price: 0,
     search:""
@@ -29,7 +29,7 @@ function Home() {
   const { cart, setCart } = useCart();
   async function fetchFoods(
     category?: string,
-    availability?: string,
+    is_available?: string,
     min_price?: number,
     max_price?: number,
     search?:string,
@@ -37,23 +37,23 @@ function Home() {
     try {
       const data = await getFoodItems(
         category,
-        availability,
+        is_available,
         min_price,
         max_price,
       );
-      setFoods(data);
+      let filtered = data;
+      if (search) {
+        filtered = filtered.filter((f:FoodItem) =>
+          f.name.toLowerCase().includes(search.toLowerCase()),
+        );
+      }
+      setFoods(filtered);
     } catch (err: any) {
       setError("Failed to load fooditems");
     } finally {
       setLoading(false);
     }
-    let filtered = [...foods];
-    if (search) {
-      filtered = filtered.filter((f) =>
-        f.name.toLowerCase().includes(search.toLowerCase()),
-      );
-      setFoods(filtered);
-    }
+    
   }
 
   useEffect(() => {
@@ -61,7 +61,7 @@ function Home() {
   }, []);
   function handleFilterChange(newFilters: {
     category: string;
-    availability: string;
+    is_available: string;
     min_price: number;
     max_price: number;
     search: string;
@@ -69,7 +69,7 @@ function Home() {
     setFilter(newFilters);
     fetchFoods(
       newFilters.category || undefined,
-      newFilters.availability || undefined,
+      newFilters.is_available || undefined,
       newFilters.min_price || undefined,
       newFilters.max_price || undefined,
       newFilters.search||undefined,
@@ -96,7 +96,7 @@ function Home() {
       <h2>Food Menu</h2>
       <FilterForm
         category={filter.category}
-        availability={filter.availability}
+        is_available={filter.is_available}
         min_price={filter.min_price}
         max_price={filter.max_price}
         search={filter.search}
@@ -110,7 +110,7 @@ function Home() {
             name={food.name}
             price={food.price}
             category={food.category}
-            availability={food.is_available}
+            is_available={food.is_available}
             img_url={food.img_url}
             onAddToCart={() => addToCart(food)}
           />

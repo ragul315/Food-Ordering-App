@@ -2,16 +2,16 @@ import React from "react";
 import "./FilterForm.css"
 interface FilterFormProps{
     category:string;
-    availability:string;
+    is_available:string;
     min_price:number;
     max_price:number;
     search:string;
-    onFilterChange:(filters:{category:string; availability:string,min_price:number,max_price:number,search:string})=>void;
+    onFilterChange:(filters:{category:string; is_available:string,min_price:number,max_price:number,search:string})=>void;
 }
 
 function FilterForm({
                     category,
-                    availability,
+                    is_available,
                     min_price,
                     max_price,
                     search,
@@ -20,7 +20,7 @@ function FilterForm({
 
     function handleChange(e:React.ChangeEvent<HTMLSelectElement | HTMLInputElement>){
         const{name, value}=e.target;
-        onFilterChange({category,availability,min_price,max_price,search,[name]:value});
+        onFilterChange({category,is_available,min_price,max_price,search,[name]:value});
     }
     return(
         <div className="filter-form">
@@ -32,7 +32,7 @@ function FilterForm({
                 <option value="DESSERT">Desert</option>
                 <option value="DRINK">Drink</option>
             </select>
-            <select name="availability" value={availability} onChange={handleChange}>
+            <select name="is_available" value={is_available} onChange={handleChange}>
                 <option value="">All</option>
                 <option value="AVAILABLE">Available</option>
                 <option value="UNAVAILABLE">Unavailable</option>

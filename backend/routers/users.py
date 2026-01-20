@@ -14,12 +14,9 @@ router = APIRouter(
     tags=['user']
 )
 
-
-
 db_dependency = Annotated[Session, Depends(get_db)]
 user_dependency = Annotated[dict, Depends(get_current_user)]
 bcrypt_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
-
 
 @router.post("/auth", status_code=status.HTTP_201_CREATED)
 async def create_ADMIN(db: db_dependency,
@@ -35,9 +32,10 @@ async def create_ADMIN(db: db_dependency,
         role=UserRole.ADMIN,
         hashed_password=bcrypt_context.hash(create_user_request.password),
     )
-
     db.add(create_user_model)
     db.commit()
+    return {"message":"Admin added Sucessfully"}
+
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_USER(db: db_dependency,
                       create_user_request: CreateUserRequest):
@@ -53,6 +51,7 @@ async def create_USER(db: db_dependency,
 
     db.add(create_user_model)
     db.commit()
+    return {"message":"User added Sucessfully"}
 
 @router.get('/', status_code=status.HTTP_200_OK)
 async def get_user(user: user_dependency, db: db_dependency):

@@ -40,7 +40,7 @@ export default function NavBar() {
         {role === "ADMIN" && (
           <>
             <li><Link to="/admin">Dashboard</Link></li>
-            <li><Link to="/orders">Orders</Link></li>
+            <li><Link to="/admin/orders">Orders</Link></li>
             <li><Link to="/register">Register User</Link></li>
           </>
         )}
