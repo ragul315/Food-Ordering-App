@@ -63,6 +63,8 @@ async def update_food_item(db:db_dependency,
         update_food.category=FoodCategory(food_request.category)
     if food_request.price is not None:
         update_food.price = food_request.price
+    if food_request.img_url is not None:
+        update_food.img_url = food_request.img_url
     update_food.updated_at=datetime.now(ZoneInfo("Asia/Kolkata"))
     
     db.commit()

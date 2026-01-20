@@ -12,6 +12,7 @@ interface FoodItem {
   qty: number;
   category: string;
   is_available: string;
+  img_url:string;
 }
 
 function Home() {
@@ -110,6 +111,7 @@ function Home() {
             price={food.price}
             category={food.category}
             availability={food.is_available}
+            img_url={food.img_url}
             onAddToCart={() => addToCart(food)}
           />
         ))}

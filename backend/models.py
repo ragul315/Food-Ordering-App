@@ -28,6 +28,7 @@ class FoodItems(Base):
     price = Column(Float, nullable=False)
     category = Column(SqlEnum(FoodCategory), nullable=False)
     is_available = Column(SqlEnum(Availability), default=Availability.AVAILABLE, nullable=False)
+    img_url = Column(String)
     created_at=Column(DateTime,default=datetime.now(ZoneInfo("Asia/Kolkata")))
     updated_at=Column(DateTime,default=datetime.now(ZoneInfo("Asia/Kolkata")))
     order_items = relationship("OrderItems", back_populates="food_item")

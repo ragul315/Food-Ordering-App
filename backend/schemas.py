@@ -43,6 +43,7 @@ class FoodRequest(BaseModel):
     name:str
     price:float
     category:FoodCategory
+    img_url:Optional[str]=None
 
 class OrderItems(BaseModel):
     food_id:int

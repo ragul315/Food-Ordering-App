@@ -8,6 +8,7 @@ interface FoodItem {
   price: number;
   category: string;
   availability: string;
+  img_url:string;
 }
 
 interface AdminFoodCardProps {
@@ -52,6 +53,7 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
     <div className="admin-food-card">
       {!isEditing ? (
         <>
+          <img className="food-img" src={food.img_url} alt="" />
           <h3>{food.name}</h3>
           <p>₹{food.price}</p>
           <p>Category: {food.category}</p>

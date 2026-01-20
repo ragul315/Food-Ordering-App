@@ -11,11 +11,12 @@ interface FoodItem {
   price: number;
   category: string;
   availability: string;
+  img_url:string;
 }
 
 export default function AdminDashboard() {
   const [foods, setFoods] = useState<FoodItem[]>([]);
-  const [newFood, setNewFood] = useState({ name: "", price: 0, category: "", availability: "AVAILABLE" });
+  const [newFood, setNewFood] = useState({ name: "", price: 0, category: "", availability: "AVAILABLE" ,img_url:""});
   const [error,setError]=useState("");
   const [filter, setFilter] = useState({
     category: "",
@@ -62,7 +63,7 @@ export default function AdminDashboard() {
 
   async function handleAddFood() {
     await addFoodItems(newFood);
-    setNewFood({ name: "", price: 0, category: "", availability: "AVAILABLE" });
+    setNewFood({ name: "", price: 0, category: "", availability: "AVAILABLE" ,img_url:""});
     fetchFoods();
   }
   function handleFilterChange(newFilters: {
@@ -111,6 +112,12 @@ export default function AdminDashboard() {
           <option value="DESSERT">Dessert</option>
           <option value="DRINK">Drink</option>
         </select>
+         <input
+          type="text"
+          placeholder="img_url"
+          value={newFood.img_url}
+          onChange={(e) => setNewFood({ ...newFood, img_url: e.target.value })}
+        />
         <button onClick={handleAddFood}>Add Food</button>
         <p className="error">{error}</p>
       </div>

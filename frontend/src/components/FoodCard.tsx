@@ -6,14 +6,16 @@ interface FoodCardProps{
     price:number;
     category:string;
     availability:string;
+    img_url:string;
     onAddToCart:()=>void;
 }
 
-function FoodCard( {name,price,category,availability,onAddToCart}:FoodCardProps){
+function FoodCard( {name,price,category,availability,img_url,onAddToCart}:FoodCardProps){
     const isUnavailable = availability === "UNAVAILABLE";
     return(
         
         <div className={`food-card ${isUnavailable ? "disabled" : ""}`}>
+            <img className="food-img" src={img_url} alt="" />
             <h3>{name}</h3>
             <p>${price}</p>
             <p>Category:{category}</p>
