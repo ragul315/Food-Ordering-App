@@ -51,6 +51,7 @@ class OrderItems(BaseModel):
     food_name:Optional[str]=None
     qty:int
     unit_price:Optional[float]=None
+    description:Optional[str]=None
     total_price: Optional[float] = 0.0
     @model_validator(mode="after")
     def compute_total(cls, values):

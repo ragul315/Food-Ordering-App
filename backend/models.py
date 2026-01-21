@@ -56,6 +56,7 @@ class OrderItems(Base):
     order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
     food_id = Column(Integer, ForeignKey("food_items.id"), nullable=False)
     qty = Column(Integer, nullable=False)
+    description = Column(String)
 
     order = relationship("Orders", back_populates="items")
     food_item = relationship("FoodItems", back_populates="order_items")

@@ -52,7 +52,8 @@ async def place_order(db: db_dependency,
         order_item = OrderItemsDB(
             order_id=new_order.id,
             food_id=item.food_id,
-            qty=item.qty
+            qty=item.qty,
+            description=item.description
         )
         db.add(order_item)
 
@@ -95,7 +96,8 @@ async def get_order_details(db: db_dependency,
                     food_id=order_item.food_id,
                     food_name=food.name if food else None,
                     qty=order_item.qty,
-                    unit_price=food.price if food else None
+                    unit_price=food.price if food else None,
+                    description=order_item.description if order_item.description else None
                 )
             )
         orderdetails.append(
