@@ -28,6 +28,7 @@
 .add-food-form input,
 .add-food-form select {
   width: max-content;
+  display: inline;
   margin: 12px;
   padding: 8px 10px;
   border: 1px solid #ccc;
@@ -66,4 +67,8 @@
   margin-bottom: 12px;
   font-size: 20px;
   color: #333;
+}
+
+.food-form{
+  display: flex;
 }

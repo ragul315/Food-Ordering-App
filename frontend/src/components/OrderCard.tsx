@@ -6,6 +6,7 @@ interface OrderItem {
   food_name: string;
   qty: number;
   unit_price: number;
+  description?:string;
 }
 
 interface OrderCardProps {
@@ -55,6 +56,7 @@ export default function OrderCard({
           {items.map((item, idx) => (
             <li key={idx}>
               {item.food_name} (x{item.qty}) - ₹{item.unit_price}
+              {item.description && <p className="item-description">{item.description}</p>}
             </li>
           ))}
         </ul>

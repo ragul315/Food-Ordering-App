@@ -9,6 +9,7 @@ interface OrderItem {
   food_name: string;
   qty: number;
   unit_price: number;
+  description:string|undefined;
 }
 
 interface Order {

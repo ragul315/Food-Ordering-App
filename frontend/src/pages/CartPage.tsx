@@ -13,6 +13,13 @@ export default function CartPage() {
   if (!role) {
     navigate("/login");
   }
+
+  function handleChange(index:number,value:string){
+    const newCart = [...cart];
+    newCart[index].description =value;
+    setCart(newCart);
+  }
+
   useEffect(() => {
     const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
     setCart(storedCart);
@@ -47,6 +54,7 @@ export default function CartPage() {
         items: cart.map((item) => ({
           food_id: item.id,
           qty: item.qty,
+          description: item.description
         })),
       };
       await placeOrder(orderData);
@@ -68,6 +76,7 @@ export default function CartPage() {
       <ul className="cart-list">
         {cart.map((item, index) => (
           <CartItem
+          food_id={item.id}
             key={index}
             name={item.name}
             price={item.price}
@@ -75,6 +84,7 @@ export default function CartPage() {
             onRemove={() => removeItem(index)}
             onIncrease={() => increaseQty(index)}
             onDecrease={() => decreaseQty(index)}
+            handleChange={(value)=>handleChange(index,value)}
           />
         ))}
       </ul>

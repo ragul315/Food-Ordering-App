@@ -84,35 +84,50 @@ export default function AdminDashboard() {
 
       <div className="add-food-form">
         <h3>Add New Food</h3>
+        <div className="food-form">
+
+        <div className="form-group src-style">
         <input
           type="text"
+          name="name"
           placeholder="Name"
           value={newFood.name}
           onChange={(e) => setNewFood({ ...newFood, name: e.target.value })}
         />
+          <label htmlFor="name">Name</label>
+        </div>
+        <div className="form-group src-style">
         <input
           type="number"
+          name="price"
           placeholder="Price"
           value={newFood.price}
           onChange={(e) => setNewFood({ ...newFood, price: Number(e.target.value) })}
         />
+          <label htmlFor="price">Price</label>
+        </div>
         <select
           value={newFood.category}
           onChange={(e) => setNewFood({ ...newFood, category: e.target.value })}
-        >
+          >
           <option value="">Select Category</option>
           <option value="STARTER">Starter</option>
           <option value="MAIN_COURSE">Main Course</option>
           <option value="DESSERT">Dessert</option>
           <option value="DRINK">Drink</option>
         </select>
+        <div className="form-group src-style">
          <input
           type="text"
+          name="img_url"
           placeholder="img_url"
           value={newFood.img_url}
           onChange={(e) => setNewFood({ ...newFood, img_url: e.target.value })}
-        />
+          />
+          <label htmlFor="img_url">Image URL</label>
+        </div>
         <button onClick={handleAddFood}>Add Food</button>
+          </div>
         <p className="error">{error}</p>
       </div>
 

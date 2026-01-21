@@ -7,3 +7,55 @@ body {
 .error {
   color: red;
 }
+.form-group {
+  position: relative;
+  width: 300px;
+}
+
+.form-group input,
+.form-group select {
+  
+  padding: 10px 8px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  background: transparent;
+}
+
+/* Label base */
+.form-group label {
+  position: absolute;
+  left: 10px;
+  background: #fff;
+  padding: 0 4px;
+  pointer-events: none;
+  transition: 0.25s ease;
+}
+
+/* 🔹 OLD STYLE (float on focus / value) */
+.inp-style label {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #777;
+}
+
+.inp-style input:focus + label,
+.inp-style input:not(:placeholder-shown) + label {
+  top: -6px;
+  font-size: 12px;
+  color: #F79A19;
+}
+
+/* 🔹 NEW STYLE (always floated) */
+.src-style label {
+  top: -6px;
+  font-size: 12px;
+  color: #F79A19;
+}
+
+/* Focus border */
+.form-group input:focus {
+  border-color: #F79A19;
+}

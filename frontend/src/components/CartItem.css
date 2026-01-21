@@ -1,14 +1,14 @@
-.cart-item {
+.cart-det {
   display: flex;
   justify-content: space-between;
   padding: 8px ;
   border-bottom: 1px solid #eee;
   border-radius: 5px;
 }
-.cart-item:hover{
+.cart-det:hover{
   background: #ddd;
 }
-.cart-item button {
+.cart-det button {
   background: #dc3545;
   color: white;
   border: none;
@@ -17,7 +17,7 @@
   cursor: pointer;
 }
 
-.cart-item button:hover {
+.cart-det button:hover {
   background: #b52a38cf;
 }
 
@@ -25,4 +25,8 @@
   display: flex;
   flex-direction: row;
   gap: 20px;
+}
+.cart-item{
+  display: flex;
+  flex-direction: column;
 }

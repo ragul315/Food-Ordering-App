@@ -34,13 +34,18 @@ function Login() {
     <div className="login-container">
       <h2>Login</h2>
       <form onSubmit={handleSubmit} className="login-form">
+        <div className="form-group inp-style">
+
         <input
           type="text"
           placeholder="Username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           required
-        />
+          />
+          <label htmlFor="Username">Username</label>
+          </div>
+          < div className="form-group inp-style">
         <input
           type="password"
           placeholder="Password"
@@ -48,6 +53,8 @@ function Login() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
+          <label htmlFor="Password">Password</label>
+          </div>
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
         </button>
