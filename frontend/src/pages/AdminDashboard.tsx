@@ -4,7 +4,7 @@ import AdminFoodCard from "../components/AdminFoodCard";
 import "./AdminDashboard.css";
 import FilterForm from "../components/FilterForm";
 import Pagination from "../components/Pagination";
-
+import { useDebounce } from "../hooks/useDebounce";
 interface FoodItem {
   id: number;
   name: string;
@@ -27,26 +27,21 @@ export default function AdminDashboard() {
   });
   const [page , setPage]=useState(1);
   const [limit,setLimit]=useState(5);
-  async function fetchFoods(
-    category?: string,
-    is_available?: string,
-    min_price?: number,
-    max_price?: number,
-    search?:string,
-  ) {
+  const debouncedFilter = useDebounce(filter,500);
+  async function fetchFoods( ) {
     try {
       const data = await getFoodItems(
-        category,
-        is_available,
-        min_price,
-        max_price,
+        debouncedFilter.category||undefined,
+        debouncedFilter.is_available||undefined,
+        debouncedFilter.min_price||undefined,
+        debouncedFilter.max_price||undefined,
         page,
         limit
       );
       let filtered = data;
-      if (search) {
+      if (debouncedFilter.search) {
         filtered = filtered.filter((f:FoodItem) =>
-          f.name.toLowerCase().includes(search.toLowerCase()),
+          f.name.toLowerCase().includes(debouncedFilter.search.toLowerCase()),
         );
         
       }
@@ -58,7 +53,8 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetchFoods();
-  }, [page,limit]);
+    setPage(1);
+  }, [debouncedFilter,page,limit]);
 
   async function handleAddFood() {
     await addFoodItems(newFood);
@@ -72,15 +68,7 @@ export default function AdminDashboard() {
     max_price: number;
     search: string;
   }) {
-    setFilter(newFilters);
-    fetchFoods(
-      newFilters.category || undefined,
-      newFilters.is_available || undefined,
-      newFilters.min_price || undefined,
-      newFilters.max_price || undefined,
-      newFilters.search||undefined,
-    );
-    
+    setFilter(newFilters);    
   }
 
   return (

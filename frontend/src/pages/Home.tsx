@@ -5,6 +5,8 @@ import FilterForm from "../components/FilterForm";
 import "./Home.css";
 import { useCart } from "../context/CartContext";
 import Pagination from "../components/Pagination"
+import { useDebounce } from "../hooks/useDebounce";
+
 
 interface FoodItem {
   id: number;
@@ -15,7 +17,6 @@ interface FoodItem {
   is_available: string;
   img_url:string;
 }
-
 function Home() {
   const [foods, setFoods] = useState<FoodItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,26 +31,23 @@ function Home() {
   const [page , setPage]=useState(1);
   const [limit,setLimit]=useState(10);
   const { cart, setCart } = useCart();
+  const debouncedFilter = useDebounce(filter,500);
   async function fetchFoods(
-    category?: string,
-    is_available?: string,
-    min_price?: number,
-    max_price?: number,
-    search?:string,
+ 
   ) {
     try {
       const data = await getFoodItems(
-        category,
-        is_available,
-        min_price,
-        max_price,
+        debouncedFilter.category||undefined,
+        debouncedFilter.is_available||undefined,
+        debouncedFilter.min_price||undefined,
+        debouncedFilter.max_price||undefined,
         page,
         limit
       );
       let filtered = data;
-      if (search) {
+      if (debouncedFilter.search) {
         filtered = filtered.filter((f:FoodItem) =>
-          f.name.toLowerCase().includes(search.toLowerCase()),
+          f.name.toLowerCase().includes(debouncedFilter.search.toLowerCase()),
         );
       }
       setFoods(filtered);
@@ -63,7 +61,7 @@ function Home() {
 
   useEffect(() => {
     fetchFoods();
-  }, [page,limit]);
+  }, [debouncedFilter,page,limit]);
   function handleFilterChange(newFilters: {
     category: string;
     is_available: string;
@@ -72,14 +70,14 @@ function Home() {
     search: string;
   }) {
     setFilter(newFilters);
-    fetchFoods(
-      newFilters.category || undefined,
-      newFilters.is_available || undefined,
-      newFilters.min_price || undefined,
-      newFilters.max_price || undefined,
-      newFilters.search||undefined,
-    );
-    
+    // fetchFoods(
+    //   newFilters.category || undefined,
+    //   newFilters.is_available || undefined,
+    //   newFilters.min_price || undefined,
+    //   newFilters.max_price || undefined,
+    //   newFilters.search||undefined,
+    // );
+    setPage(1)
   }
 
   function addToCart(item: FoodItem) {
