@@ -81,7 +81,6 @@ export default function AdminFoodCard({ food, onRefresh }: AdminFoodCardProps) {
             <select
               value={food.is_available}
               onChange={(e) => handleAvailabilityChange(e.target.value)}
-              defaultValue={food.is_available}
             >
               <option value="AVAILABLE">Available</option>
               <option value="UNAVAILABLE">Unavailable</option>

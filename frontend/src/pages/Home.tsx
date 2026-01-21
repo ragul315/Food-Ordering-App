@@ -4,6 +4,7 @@ import FoodCard from "../components/FoodCard";
 import FilterForm from "../components/FilterForm";
 import "./Home.css";
 import { useCart } from "../context/CartContext";
+import Pagination from "../components/Pagination"
 
 interface FoodItem {
   id: number;
@@ -26,6 +27,8 @@ function Home() {
     max_price: 0,
     search:""
   });
+  const [page , setPage]=useState(1);
+  const [limit,setLimit]=useState(10);
   const { cart, setCart } = useCart();
   async function fetchFoods(
     category?: string,
@@ -40,6 +43,8 @@ function Home() {
         is_available,
         min_price,
         max_price,
+        page,
+        limit
       );
       let filtered = data;
       if (search) {
@@ -58,7 +63,7 @@ function Home() {
 
   useEffect(() => {
     fetchFoods();
-  }, []);
+  }, [page,limit]);
   function handleFilterChange(newFilters: {
     category: string;
     is_available: string;
@@ -116,6 +121,7 @@ function Home() {
           />
         ))}
       </div>
+      <Pagination limit={limit} page={page} setLimit={setLimit} setPage={setPage}/>
     </div>
   );
 }

@@ -41,12 +41,14 @@ export async function getUser() {
 }
 
 
-export async function getFoodItems(category?: string, availability?: string,min_price?:number,max_price?:number) {
+export async function getFoodItems(category?: string, availability?: string,min_price?:number,max_price?:number,page?:number,limit?:number) {
   const params: any = {};
   if (category) params.category_filter = category;
   if (availability) params.availablity_filter = availability;
   if(min_price!=0) params.min_price=min_price;
   if(max_price!=0) params.max_price=max_price;
+  if(page!=0) params.page=page;
+  if(limit!=0) params.limit=limit;
     
   const res = await api.get("/FoodItems/", { params });
   return res.data;

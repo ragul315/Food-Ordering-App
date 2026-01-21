@@ -3,6 +3,7 @@ import { getFoodItems, addFoodItems } from "../api/client";
 import AdminFoodCard from "../components/AdminFoodCard";
 import "./AdminDashboard.css";
 import FilterForm from "../components/FilterForm";
+import Pagination from "../components/Pagination";
 
 interface FoodItem {
   id: number;
@@ -24,6 +25,8 @@ export default function AdminDashboard() {
     max_price: 0,
     search:""
   });
+  const [page , setPage]=useState(1);
+  const [limit,setLimit]=useState(5);
   async function fetchFoods(
     category?: string,
     is_available?: string,
@@ -37,6 +40,8 @@ export default function AdminDashboard() {
         is_available,
         min_price,
         max_price,
+        page,
+        limit
       );
       let filtered = data;
       if (search) {
@@ -53,7 +58,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetchFoods();
-  }, []);
+  }, [page,limit]);
 
   async function handleAddFood() {
     await addFoodItems(newFood);
@@ -145,6 +150,8 @@ export default function AdminDashboard() {
           <AdminFoodCard key={food.id} food={food} onRefresh={fetchFoods} />
         ))}
       </div>
+      <Pagination limit={limit} page={page} setLimit={setLimit} setPage={setPage}/>
     </div>
+
   );
 }

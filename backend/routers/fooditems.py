@@ -23,7 +23,9 @@ async def get_food_items(db:db_dependency,
                          category_filter:Optional[FoodCategory]=None,
                          availablity_filter:Optional[Availability]=None,
                          min_price: Optional[float]=None,
-                         max_price:Optional[float]=None):
+                         max_price:Optional[float]=None,
+                         limit:Optional[int]=None,
+                         page:Optional[int]=None):
     query =db.query(FoodItems).filter(FoodItems.deleted==False)
     if category_filter != None :
         query=query.filter(FoodItems.category==category_filter)
@@ -33,6 +35,11 @@ async def get_food_items(db:db_dependency,
         query=query.filter(FoodItems.price>=min_price)
     if max_price is not None:
         query=query.filter(FoodItems.price<=max_price)
+    if limit is not None:
+        if page is not None and page>0:
+            query=query.offset((page-1)*limit)
+        query = query.limit(limit)
+    
     return query.all()
 
 @router.post("/")

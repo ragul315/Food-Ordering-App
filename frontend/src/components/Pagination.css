@@ -1,0 +1,19 @@
+.pagination{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 10px;
+}
+.pagination button,select{
+    background: #F79A19;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pagination button:disabled{
+    display: none;
+}
