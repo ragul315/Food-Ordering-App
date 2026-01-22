@@ -41,13 +41,13 @@ function Register() {
         <div className="form-group inp-style">
           <input
             type="text"
-            name="Username"
+            name="username"
             placeholder="Username"
             value={form.username}
             onChange={handleChange}
             required
           />
-          <label htmlFor="Username">Username</label>
+          <label htmlFor="username">Username</label>
         </div>
         <div className="form-group inp-style">
           <input
@@ -63,13 +63,13 @@ function Register() {
         <div className="form-group inp-style">
           <input
             type="text"
-            name="First_name"
+            name="first_name"
             placeholder="First Name"
             value={form.first_name}
             onChange={handleChange}
             required
           />
-          <label htmlFor="First_name">First Name</label>
+          <label htmlFor="first_name">First Name</label>
         </div>
         <div className="form-group inp-style">
           <input

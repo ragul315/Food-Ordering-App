@@ -7,10 +7,13 @@ interface FoodCardProps{
     category:string;
     is_available:string;
     img_url:string;
+    qty:number;
     onAddToCart:()=>void;
+    onIncrease:()=>void;
+    onDecrease:()=>void;
 }
 
-function FoodCard( {name,price,category,is_available,img_url,onAddToCart}:FoodCardProps){
+function FoodCard( {name,price,category,is_available,img_url,qty,onAddToCart,onIncrease,onDecrease}:FoodCardProps){
     const isUnavailable = is_available === "UNAVAILABLE";
     return(
         
@@ -19,7 +22,19 @@ function FoodCard( {name,price,category,is_available,img_url,onAddToCart}:FoodCa
             <h3>{name}</h3>
             <p>${price}</p>
             <p>Category:{category}</p>
+            <div className="btn-ctrl">
+            {qty>0?(
+                <>
+                    <button onClick={onDecrease}>-</button>
+                    <span>{qty}</span>
+                    <button onClick={onIncrease}>+</button>
+
+                </>
+            ):(
+
             <button onClick={onAddToCart} disabled={isUnavailable}>{isUnavailable ? "Out of Stock" : "Add to Cart"}</button>
+            )}
+              </div>
         </div>
     );
 

@@ -27,25 +27,21 @@ export default function AdminDashboard() {
   });
   const [page , setPage]=useState(1);
   const [limit,setLimit]=useState(5);
+  const [totalPage,setTotalPage]=useState(1);
   const debouncedFilter = useDebounce(filter,500);
   async function fetchFoods( ) {
     try {
-      const data = await getFoodItems(
+      const response = await getFoodItems(
         debouncedFilter.category||undefined,
         debouncedFilter.is_available||undefined,
         debouncedFilter.min_price||undefined,
         debouncedFilter.max_price||undefined,
         page,
-        limit
+        limit,
+        debouncedFilter.search||undefined
       );
-      let filtered = data;
-      if (debouncedFilter.search) {
-        filtered = filtered.filter((f:FoodItem) =>
-          f.name.toLowerCase().includes(debouncedFilter.search.toLowerCase()),
-        );
-        
-      }
-      setFoods(filtered);
+      setFoods(response.data.items);
+      setTotalPage(response.data.total_pages)
     } catch (err: any) {
       setError("Failed to load fooditems");
     } 
@@ -53,7 +49,6 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetchFoods();
-    setPage(1);
   }, [debouncedFilter,page,limit]);
 
   async function handleAddFood() {
@@ -138,7 +133,7 @@ export default function AdminDashboard() {
           <AdminFoodCard key={food.id} food={food} onRefresh={fetchFoods} />
         ))}
       </div>
-      <Pagination limit={limit} page={page} setLimit={setLimit} setPage={setPage}/>
+      <Pagination limit={limit} page={page} setLimit={setLimit} setPage={setPage} totalPage={totalPage}/>
     </div>
 
   );

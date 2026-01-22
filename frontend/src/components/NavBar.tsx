@@ -32,7 +32,7 @@ export default function NavBar() {
         {role === "CUSTOMER" && (
           <>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/cart">Cart <p className="badge">{cart.length}</p></Link></li>
+            <li><Link to="/cart">Cart <sup className="badge">{cart.length}</sup></Link></li>
             <li><Link to="/orders">Orders</Link></li>
           </>
         )}

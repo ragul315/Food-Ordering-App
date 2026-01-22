@@ -1,4 +1,5 @@
 from datetime import datetime
+import math
 from typing import Annotated, Optional
 from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, HTTPException
@@ -19,13 +20,13 @@ user_dependency = Annotated[Session,Depends(get_current_user)]
 
 @router.get("/")
 async def get_food_items(db:db_dependency,
-                        #  user:user_dependency,
                          category_filter:Optional[FoodCategory]=None,
                          availablity_filter:Optional[Availability]=None,
                          min_price: Optional[float]=None,
                          max_price:Optional[float]=None,
-                         limit:Optional[int]=None,
-                         page:Optional[int]=None):
+                         limit:Optional[int]=10,
+                         page:Optional[int]=1,
+                         search:Optional[str]=None):
     query =db.query(FoodItems).filter(FoodItems.deleted==False)
     if category_filter != None :
         query=query.filter(FoodItems.category==category_filter)
@@ -35,12 +36,21 @@ async def get_food_items(db:db_dependency,
         query=query.filter(FoodItems.price>=min_price)
     if max_price is not None:
         query=query.filter(FoodItems.price<=max_price)
+    if search:
+        query = query.filter(FoodItems.name.ilike(f"%{search}%"))
+    total_count = query.count()
     if limit is not None:
         if page is not None and page>0:
             query=query.offset((page-1)*limit)
         query = query.limit(limit)
     
-    return query.all()
+    return { 
+        "items": query.all(),
+        "total_count": total_count,
+        "page": page,
+        "limit": limit,
+        "total_pages": math.ceil(total_count // limit + (1 if total_count % limit else 0)) if limit else 1
+    }
 
 @router.post("/")
 async def add_food_items(db:db_dependency,

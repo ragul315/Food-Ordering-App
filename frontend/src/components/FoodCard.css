@@ -17,7 +17,7 @@
     background: #F79A19;
     color:white;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor:pointer;
 }
 .food-card button:hover{
@@ -35,4 +35,9 @@
   height: 150px;
   object-fit: cover;
   border-radius: 5px;
+}
+.btn-ctrl{
+    display: flex;
+    align-items: center;
+
 }

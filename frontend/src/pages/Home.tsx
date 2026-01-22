@@ -30,34 +30,30 @@ function Home() {
   });
   const [page , setPage]=useState(1);
   const [limit,setLimit]=useState(10);
-  const { cart, setCart } = useCart();
+  const { cart, addToCart,increaseQty,decreaseQty } = useCart();
+  const [totalPage,setTotalPage] = useState(1);
   const debouncedFilter = useDebounce(filter,500);
-  async function fetchFoods(
- 
-  ) {
-    try {
-      const data = await getFoodItems(
-        debouncedFilter.category||undefined,
-        debouncedFilter.is_available||undefined,
-        debouncedFilter.min_price||undefined,
-        debouncedFilter.max_price||undefined,
-        page,
-        limit
-      );
-      let filtered = data;
-      if (debouncedFilter.search) {
-        filtered = filtered.filter((f:FoodItem) =>
-          f.name.toLowerCase().includes(debouncedFilter.search.toLowerCase()),
-        );
-      }
-      setFoods(filtered);
-    } catch (err: any) {
-      setError("Failed to load fooditems");
-    } finally {
-      setLoading(false);
-    }
-    
+  async function fetchFoods() {
+  try {
+    const response = await getFoodItems(
+      debouncedFilter.category || undefined,
+      debouncedFilter.is_available || undefined,
+      debouncedFilter.min_price || undefined,
+      debouncedFilter.max_price || undefined,
+      page,
+      limit,
+      debouncedFilter.search || ""
+    );
+
+    setFoods(response.data.items);
+    setTotalPage(response.data.total_pages);
+  } catch {
+    setError("Failed to load fooditems");
+  } finally {
+    setLoading(false);
   }
+}
+
 
   useEffect(() => {
     fetchFoods();
@@ -70,26 +66,9 @@ function Home() {
     search: string;
   }) {
     setFilter(newFilters);
-    // fetchFoods(
-    //   newFilters.category || undefined,
-    //   newFilters.is_available || undefined,
-    //   newFilters.min_price || undefined,
-    //   newFilters.max_price || undefined,
-    //   newFilters.search||undefined,
-    // );
     setPage(1)
   }
 
-  function addToCart(item: FoodItem) {
-    const curIndex = cart.findIndex((c) => c.id === item.id);
-    let newCart = [...cart];
-    if (curIndex !== -1) {
-      newCart[curIndex].qty += 1;
-    } else {
-      newCart.push({ ...item, qty: 1 });
-    }
-    setCart(newCart);
-  }
 
   if (loading) return <p>Loading food items...</p>;
   if (error) return <p className="error">{error}</p>;
@@ -115,11 +94,14 @@ function Home() {
             category={food.category}
             is_available={food.is_available}
             img_url={food.img_url}
+            qty={cart.find((f)=> f.id === food.id)?.qty||0}
             onAddToCart={() => addToCart(food)}
+            onIncrease={()=> increaseQty(food.id)}
+            onDecrease={()=> decreaseQty(food.id)}
           />
         ))}
       </div>
-      <Pagination limit={limit} page={page} setLimit={setLimit} setPage={setPage}/>
+      <Pagination limit={limit} page={page} setLimit={setLimit} setPage={setPage} totalPage={totalPage}/>
     </div>
   );
 }
