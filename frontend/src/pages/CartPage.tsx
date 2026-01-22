@@ -7,7 +7,7 @@ import { useCart } from "../context/CartContext";
 
 
 export default function CartPage() {
-  const {cart, setCart} = useCart();
+  const {cart, setCart,increaseQty,decreaseQty,removeItem} = useCart();
   const role = localStorage.getItem("role");
   const navigate = useNavigate();
   if (!role) {
@@ -25,28 +25,7 @@ export default function CartPage() {
     setCart(storedCart);
   }, []);
 
-  function removeItem(index: number) {
-    const newCart = [...cart];
-    newCart.splice(index, 1);
-    setCart(newCart);
-  }
 
-  function increaseQty(index: number) {
-    const newCart = [...cart];
-    newCart[index].qty += 1;
-    setCart(newCart);
-  }
-  function decreaseQty(index: number) {
-    const newCart = [...cart];
-    if (newCart[index].qty<=1){
-      removeItem(index);
-    }else{
-      newCart[index].qty -= 1;
-      setCart(newCart);
-
-    }
-  
-  }
 
   async function checkout() {
     try {
@@ -81,9 +60,9 @@ export default function CartPage() {
             name={item.name}
             price={item.price}
             qty={item.qty}
-            onRemove={() => removeItem(index)}
-            onIncrease={() => increaseQty(index)}
-            onDecrease={() => decreaseQty(index)}
+            onRemove={() => removeItem(item.id)}
+            onIncrease={() => increaseQty(item.id)}
+            onDecrease={() => decreaseQty(item.id)}
             handleChange={(value)=>handleChange(index,value)}
           />
         ))}
